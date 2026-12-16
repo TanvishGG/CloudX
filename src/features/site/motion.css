@@ -1,0 +1,95 @@
+.page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 20;
+  pointer-events: none;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #ef865e, var(--tint), #ffdbb2);
+}
+.reading aside a[aria-current='location'] {
+  color: var(--tint);
+}
+.public-site:has(.guided[open]) {
+  overscroll-behavior: none;
+}
+html:has(.guided[open]) {
+  overflow: hidden;
+}
+.guided {
+  overscroll-behavior: contain;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .public-site:not(.paused) {
+    --glide: cubic-bezier(0.2, 0.75, 0.2, 1);
+    interpolate-size: allow-keywords;
+  }
+  .public-site:not(.paused) :is(.reveal, .reading section, .faq details) {
+    transition:
+      opacity 0.6s ease,
+      translate 0.75s var(--glide);
+  }
+  .public-site:not(.paused) .waiting:not(:focus-within, :target) {
+    opacity: 0;
+    translate: 0 22px;
+  }
+  .public-site:not(.paused) :is(.reading section, .workflow).waiting {
+    translate: none;
+  }
+  .public-site:not(.paused) .reveal :is(.workflow-grid, .model-picker) {
+    transition: translate 0.85s 0.07s var(--glide);
+  }
+  .public-site:not(.paused) .waiting :is(.workflow-grid, .model-picker) {
+    translate: 0 15px;
+  }
+  .public-site:not(.paused) :is(.reading aside a, .workflow-grid button) {
+    transition:
+      color 0.24s,
+      translate 0.35s var(--glide);
+  }
+  .reading aside a[aria-current='location'] {
+    translate: 5px 0;
+  }
+  .public-site:not(.paused) :is(.faq summary svg, .workflow-grid button svg) {
+    transition: transform 0.35s var(--glide);
+  }
+  .public-site:not(.paused) .faq details::details-content {
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+    transition:
+      height 0.36s var(--glide),
+      opacity 0.25s,
+      content-visibility 0.36s allow-discrete;
+  }
+  .public-site:not(.paused) .faq details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+  @supports (animation-timeline: view()) {
+    .public-site:not(.paused) :is(.hero, .page-banner) {
+      view-timeline-name: --sky;
+    }
+    .public-site:not(.paused) :is(.hero, .page-banner)::before,
+    .public-site:not(.paused) .atmosphere {
+      animation: drift linear both;
+      animation-timeline: --sky;
+      animation-range: exit 0% exit 100%;
+    }
+    .public-site:not(.paused) .atmosphere {
+      --depth: 9%;
+    }
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(var(--depth, 21%));
+  }
+}

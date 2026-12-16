@@ -1,3 +1,0 @@
-# 3. Explicit remote authority
-
-Accepted. Require a verified host key, public destination or explicitly scoped private route, and one canonical workspace root. Keep interactive shells separate from agent proposals. An authenticated user can pre-authorize bounded edits to selected source files for a single Agent task. The server checks each action independently. All commands and other changes require explicit review. Use ephemeral encrypted or in-memory recovery material with a bounded lifetime. A command can access everything the SSH account can access. A separate restricted OS user is essential for untrusted code.

@@ -1,0 +1,300 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  background-color: #0b1023;
+  background-position: 60% 56%;
+  overflow: hidden;
+}
+.hero:before,
+.page-banner:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: url(/skyline.png) center/cover no-repeat;
+  background-position: inherit;
+}
+.hero:after,
+.page-banner:after,
+.final-call:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, #070b1cbd 0%, #080e24a6 23%, #090f2354 43%, transparent 65%),
+    linear-gradient(180deg, #080b1eaa, transparent 22%, transparent 77%, #080c1bb3 100%);
+}
+.hero-inner {
+  position: relative;
+  min-height: clamp(710px, 100svh, max(880px, 60vw));
+  display: flex;
+  align-items: center;
+  padding: 112px 0 110px;
+}
+.pitch {
+  position: relative;
+  z-index: 1;
+  max-width: 54%;
+}
+.pitch h1 {
+  font-size: clamp(78px, 7.52vw, 122px);
+  line-height: 1.015;
+  letter-spacing: -0.068em;
+  font-weight: 620;
+  color: #fffaf6;
+}
+.pitch em {
+  color: var(--tint);
+  font-style: normal;
+}
+.cursor {
+  display: inline-block;
+  background: var(--tint);
+  width: 0.39em;
+  height: 0.078em;
+  margin-left: 0.075em;
+  transform: translateY(0.045em);
+  animation: blink 1.35s steps(1) infinite;
+}
+.pitch p {
+  margin-top: 28px;
+  font-size: clamp(18px, 1.43vw, 22px);
+  font-weight: 415;
+  letter-spacing: -0.019em;
+  line-height: 1.58;
+  max-width: 23.8em;
+  color: #e2e1ea;
+  text-wrap: pretty;
+  text-shadow: 0 2px 10px #0e102b55;
+}
+.hero-buttons {
+  margin-top: 36px;
+  gap: 15px;
+}
+.tour-button {
+  background: #11152588;
+  border: 1px solid #ffffff52;
+  color: white;
+  backdrop-filter: blur(8px);
+  font-weight: 520;
+}
+.tour-button svg {
+  height: 22px;
+  width: 22px;
+  stroke-width: 1.75;
+}
+.tour-button:hover:not(:disabled) {
+  background: #272943b8;
+  transform: translateY(-2px);
+}
+.horizon {
+  position: absolute;
+  bottom: 36px;
+  left: 0;
+  right: 0;
+  justify-content: space-between;
+}
+.horizon a {
+  gap: 11px;
+  color: #e2dfec;
+  font-size: 13px;
+}
+.horizon a svg {
+  animation: bounce 2.6s infinite;
+}
+.horizon button {
+  border: 1px solid #ffffff45;
+  background: #0a10254d;
+  color: #fff;
+  border-radius: 50%;
+  height: 38px;
+  width: 38px;
+  backdrop-filter: blur(8px);
+}
+.horizon button svg {
+  width: 14px;
+  fill: currentColor;
+}
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  overflow: hidden;
+}
+.atmosphere i {
+  position: absolute;
+  background: #ffece3;
+  box-shadow: 0 0 6px #ffdcce;
+  width: 2px;
+  height: 2px;
+  animation: twinkle 4s infinite;
+}
+.atmosphere i:nth-child(7n) {
+  box-shadow:
+    2px 0 #ffdfd999,
+    -2px 0 #ffdfd999,
+    0 2px #ffdfd999,
+    0 -2px #ffdfd999;
+}
+.meteor {
+  position: absolute;
+  top: 16%;
+  left: 60%;
+  width: 138px;
+  height: 2px;
+  background: linear-gradient(90deg, #fff5d4, #ffb99788, transparent);
+  transform: rotate(-22deg);
+  animation: shoot 9s linear -1s infinite;
+  opacity: 0;
+}
+.meteor:before {
+  content: '';
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #fff5d4;
+  box-shadow: 0 0 6px #ffe1b4;
+}
+.meteor.far {
+  top: 23%;
+  left: 83%;
+  width: 75px;
+  animation-delay: -5s;
+  animation-duration: 12s;
+}
+.atmosphere .birds {
+  position: absolute;
+  width: 114px;
+  height: 46px;
+  top: 44%;
+  left: 62%;
+  animation: sail 33s linear infinite;
+  opacity: 0.85;
+}
+.birds path {
+  transform-box: fill-box;
+  transform-origin: 50% 80%;
+  animation: flap 1.3s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  45% {
+    opacity: 1;
+  }
+}
+@keyframes blink {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    opacity: 0.12;
+  }
+}
+@keyframes shoot {
+  0%,
+  80% {
+    opacity: 0;
+    transform: translate(8vw, -3vw) rotate(-22deg);
+  }
+  84% {
+    opacity: 1;
+  }
+  93%,
+  100% {
+    transform: translate(-15vw, 6vw) rotate(-22deg);
+    opacity: 0;
+  }
+}
+@keyframes sail {
+  0% {
+    transform: translate(22vw, 7vh);
+    opacity: 0;
+  }
+  12%,
+  84% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: translate(-15vw, -8vh);
+    opacity: 0;
+  }
+}
+@keyframes flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  42% {
+    transform: scaleY(-0.7);
+  }
+  65% {
+    transform: scaleY(0.8);
+  }
+}
+@keyframes bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+  35% {
+    transform: translateY(5px);
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.pitch > * {
+  animation: rise 0.7s both;
+}
+.pitch p {
+  animation-delay: 0.1s;
+}
+.pitch .hero-buttons {
+  animation-delay: 0.2s;
+}
+.page-banner .wrap,
+.article > h1,
+.article > .intro {
+  animation: rise 0.72s both;
+}
+.public-site.paused .hero * {
+  animation-play-state: paused !important;
+}
+.public-site.paused
+  :is(
+    .pitch > *,
+    .reveal,
+    .page-banner .wrap,
+    .article > h1,
+    .article > .intro,
+    .model-body,
+    .scene *
+  ) {
+  animation: none !important;
+}
+.overline {
+  font:
+    500 12px/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--tint);
+  gap: 10px;
+  margin-bottom: 20px;
+}

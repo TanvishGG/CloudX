@@ -1,0 +1,480 @@
+.assistant {
+  container-type: inline-size;
+  background: var(--panel);
+  line-height: 1.48;
+}
+.assistant header span,
+.agent-controls,
+.agent-options,
+.agent-live [role='status'],
+.op-status,
+.turn-label,
+.op-buttons,
+.agent-meta,
+.agent-notice,
+.agent-endpoint,
+.auto-note,
+.run-summary {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.assistant header > span svg,
+.turn-label svg,
+.agent-live [role='status'] svg,
+.agent-endpoint svg {
+  color: var(--accent);
+}
+.assistant header button {
+  max-width: 68%;
+  padding-inline: 6px;
+  gap: 5px;
+}
+.assistant header button span,
+.file-chips span {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.assistant button svg,
+.op-status svg,
+.turn-label svg,
+.agent-meta svg {
+  width: 14px;
+  height: 14px;
+}
+.agent-intro {
+  margin: clamp(6px, 100vh - 765px, 54px) 4px 0;
+}
+.agent-star {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(140deg, var(--soft), var(--bg));
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, var(--border));
+  margin-bottom: 17px;
+}
+.agent-star svg {
+  width: 22px;
+  height: 22px;
+}
+.agent-intro h2 {
+  font-size: 21px;
+  font-weight: 590;
+  letter-spacing: -0.05em;
+}
+.agent-intro > p {
+  color: var(--muted);
+  margin: 6px 0 18px;
+}
+.agent-intro > button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  padding: 11px 10px;
+  font-size: 13px;
+}
+.agent-intro > button svg {
+  transform: rotate(45deg);
+  color: var(--muted);
+}
+.agent-intro > button.border {
+  justify-content: center;
+}
+.agent-intro > button.border svg {
+  transform: none;
+}
+.agent-request {
+  margin-left: 10%;
+  padding: 11px 14px;
+  background: var(--hover);
+  border-radius: 14px 14px 4px 14px;
+  white-space: pre-wrap;
+  font-size: 13px;
+}
+.agent-turn {
+  margin-top: 22px;
+}
+.turn-label {
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.agent-answer {
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+.agent-answer code {
+  color: var(--accent);
+  font-size: 12px;
+  background: var(--soft);
+  border-radius: 4px;
+  padding: 1px 3px;
+}
+.agent-operation {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+.agent-operation p,
+.agent-operation summary,
+.op-status,
+.agent-meta,
+.run-summary,
+.agent-endpoint,
+.prompt > p,
+.context-picker p {
+  font-size: 12px;
+  color: var(--muted);
+}
+.agent-operation .diff-link {
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  color: var(--accent);
+  padding: 2px;
+  font-size: 12px;
+}
+.op-status {
+  margin: 3px 0;
+  text-transform: capitalize;
+}
+.op-status button,
+.run-summary button {
+  font-size: 12px;
+  margin-left: auto;
+  padding: 4px;
+}
+.agent-operation summary {
+  cursor: pointer;
+}
+.op-buttons {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.agent-operation .op-buttons button {
+  font-size: 12px;
+  padding: 6px 8px;
+}
+.agent-answer pre,
+.agent-operation pre {
+  background: var(--bg);
+  border-radius: 7px;
+  margin: 4px 0;
+  max-height: 200px;
+  padding: 8px;
+}
+.agent-operation pre {
+  padding: 6px 0;
+}
+.agent-notice,
+.auto-note {
+  align-items: flex-start;
+  margin-top: 10px;
+  color: var(--muted);
+  gap: 6px;
+}
+.run-summary {
+  flex-wrap: wrap;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-top: 14px;
+}
+.agent-live,
+.prompt {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  gap: 10px;
+  border-top: 1px solid var(--border);
+  overflow: auto;
+  max-height: 66%;
+}
+.agent-live {
+  background: var(--bg);
+  flex-shrink: 0;
+}
+.agent-live [role='status'] {
+  font-weight: 560;
+}
+.agent-controls {
+  flex-wrap: wrap;
+}
+.agent-controls button {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+.agent-controls button:last-child {
+  color: var(--danger);
+}
+.agent-meta {
+  flex-wrap: wrap;
+  font-size: 11px;
+}
+.agent-meta span + span:before {
+  content: '·';
+  margin-right: 6px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .agent-turn {
+    animation: turn-in 0.25s ease-out;
+  }
+  .agent-live .spin {
+    animation: agent-spin 1s linear infinite;
+  }
+}
+@keyframes agent-spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes turn-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.prompt > * {
+  flex-shrink: 0;
+}
+.agent-modes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 3px;
+}
+.agent-modes button {
+  padding: 6px 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+.agent-modes button[aria-pressed='true'] {
+  background: var(--hover);
+  color: var(--fg);
+  box-shadow: 0 1px 3px #0001;
+}
+.agent-options {
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.agent-options button,
+.agent-options select {
+  font-size: 12px;
+  padding: 3px;
+  background: transparent;
+  width: auto;
+}
+.agent-options select {
+  border: none;
+  color: var(--muted);
+}
+.agent-options option {
+  background: var(--panel);
+  color: var(--fg);
+}
+.agent-options button span {
+  width: 26px;
+  height: 15px;
+  padding: 2px;
+  background: var(--border);
+  border-radius: 12px;
+}
+.agent-options button span:before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: var(--fg);
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+.agent-options button[aria-checked='true'] span {
+  background: var(--accent);
+}
+.agent-options button[aria-checked='true'] span:before {
+  transform: translateX(11px);
+  background: var(--bg);
+}
+.prompt .auto-note {
+  margin: 0;
+  font-size: 11.5px;
+}
+.auto-note svg {
+  color: var(--accent);
+}
+.context-picker {
+  max-height: 145px;
+  overflow: auto;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+  font-size: 12px;
+}
+.context-picker label {
+  margin-top: 8px;
+  font-size: 12px;
+}
+.agent-composer {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  padding: 9px;
+  border-radius: 12px;
+}
+.agent-composer:focus-within {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.agent-composer textarea {
+  resize: vertical;
+  padding: 4px;
+  min-height: 52px;
+  max-height: 26vh;
+  border: none;
+  outline: none;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.agent-composer > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+}
+.agent-composer button {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 5px;
+}
+.agent-composer button.primary {
+  height: 31px;
+  width: 31px;
+  border-radius: 9px;
+  color: #201512;
+}
+.light .agent-composer button.primary {
+  color: white;
+}
+.agent-composer button.primary svg {
+  width: 18px;
+  height: 18px;
+}
+.agent-composer .file-chips {
+  flex-wrap: wrap;
+  justify-content: start;
+  margin-bottom: 6px;
+}
+.file-chips button {
+  max-width: 100%;
+  background: var(--hover);
+  color: var(--fg);
+  padding: 4px 6px;
+  font-size: 11px;
+}
+.prompt .agent-endpoint {
+  font-size: 11px;
+  gap: 4px;
+}
+.agent-endpoint svg {
+  height: 12px;
+  width: 12px;
+}
+@container (max-width:280px) {
+  .agent-intro {
+    margin: 6px 0;
+  }
+  .agent-intro h2 {
+    font-size: 18px;
+  }
+  .agent-intro > button {
+    padding: 8px 3px;
+  }
+  .agent-controls button {
+    padding: 5px;
+  }
+  .agent-live,
+  .prompt,
+  .result {
+    padding: 10px;
+  }
+  .agent-endpoint {
+    align-items: flex-start;
+  }
+}
+.thinking {
+  display: grid;
+  gap: 8px;
+}
+.thinking i {
+  background: var(--hover);
+  display: block;
+  height: 10px;
+  border-radius: 8px;
+}
+.thinking i:nth-child(2) {
+  width: 90%;
+}
+.thinking i:last-child {
+  width: 58%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .thinking {
+    animation: thinking-pulse 1.2s ease-in-out infinite alternate;
+  }
+}
+@keyframes thinking-pulse {
+  to {
+    opacity: 0.46;
+  }
+}
+
+.agent-options button[aria-pressed] {
+  gap: 4px;
+  font-size: 11px;
+  padding: 4px 5px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.agent-options button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+  border-color: transparent;
+}
+.agent-tool {
+  margin-top: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 12px;
+  padding: 7px 8px;
+  background: var(--bg);
+  border-radius: 7px;
+  color: var(--muted);
+}
+.agent-tool > div {
+  flex: 1;
+  min-width: 0;
+}
+.agent-tool strong,
+.agent-tool span {
+  display: block;
+}
+.agent-tool strong {
+  font-weight: 520;
+  color: var(--fg);
+}
+.agent-tool strong:first-letter {
+  text-transform: uppercase;
+}
+.agent-tool svg {
+  width: 14px;
+  height: 14px;
+}
+.agent-tool > svg:last-child {
+  color: var(--accent);
+}

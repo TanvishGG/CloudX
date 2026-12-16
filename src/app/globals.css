@@ -1,0 +1,146 @@
+* {
+  box-sizing: border-box;
+}
+:root,
+.light {
+  --bg: #101014;
+  --panel: #17171d;
+  --hover: #22222a;
+  --fg: #faf9fa;
+  --muted: #a09fa9;
+  --border: #33333c;
+  --accent: #ffac82;
+  --soft: #ffac8215;
+  --danger: #ff908e;
+  color-scheme: dark;
+  color: var(--fg);
+  font-family: 'Inter Variable', sans-serif;
+  font-size: 14px;
+  letter-spacing: -0.012em;
+}
+.light {
+  --bg: #fffdfa;
+  --panel: #f7f5f2;
+  --hover: #eeeae6;
+  --fg: #201f23;
+  --muted: #696771;
+  --border: #ddd9d5;
+  --accent: #b9431a;
+  --soft: #be4a1610;
+  --danger: #a32923;
+  color-scheme: light;
+}
+body,
+h1,
+h2,
+p,
+pre {
+  margin: 0;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+button,
+select {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+button:focus-visible,
+:is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+button.primary {
+  background: var(--accent);
+  color: #211611;
+  font-weight: 630;
+}
+.light button.primary {
+  color: white;
+}
+button.primary:hover:not(:disabled) {
+  background: var(--accent);
+  filter: brightness(1.07);
+}
+input,
+textarea,
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 10px;
+  border-radius: 6px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+  opacity: 0.72;
+}
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 550;
+}
+label > :is(input, textarea, select) {
+  margin-top: 7px;
+  font-weight: 400;
+}
+svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+.icon {
+  padding: 6px;
+  color: var(--muted);
+}
+.center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 100dvh;
+  background: var(--bg);
+}
+.link {
+  color: var(--accent);
+  padding: 0;
+  font-weight: 590;
+}
+.link:hover:not(:disabled) {
+  background: none;
+  text-decoration: underline;
+}
+.error {
+  color: var(--danger);
+  font-size: 13px;
+  margin-top: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

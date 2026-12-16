@@ -1,3 +1,0 @@
-{"name":"@cloudx/api","type":"module","private":true,"dependencies":{
-"@cloudx/protocol":"workspace:*","@google/adk":"latest","@hono/node-server":"latest","hono":"latest","argon2":"latest","pg":"latest","nodemailer":"latest","google-auth-library":"latest","ipaddr.js":"latest","ssh2":"latest","ws":"latest","zod":"latest","ignore":"latest"
-},"devDependencies":{"@types/nodemailer":"latest","@types/pg":"latest","@types/ssh2":"latest","@types/ws":"latest"}}

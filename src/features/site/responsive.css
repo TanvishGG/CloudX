@@ -1,0 +1,313 @@
+@media (max-width: 1050px) {
+  .public-site .wrap {
+    width: 90%;
+  }
+  .site-header {
+    gap: 18px;
+    font-size: 14px;
+  }
+  .site-header > div {
+    gap: 16px;
+  }
+  .hero {
+    background-position: 58% center;
+  }
+  .hero-inner {
+    min-height: clamp(690px, 91svh, 850px);
+  }
+  .pitch h1 {
+    font-size: 7.8vw;
+  }
+  .pitch p {
+    max-width: 390px;
+  }
+  .hero:after {
+    background:
+      linear-gradient(90deg, #070b1ce6, #090e22a8 38%, transparent 71%),
+      linear-gradient(#090c20b0, transparent 28%, transparent 74%, #090e1fc7);
+  }
+}
+@media (max-width: 860px) {
+  .site-header {
+    height: 82px;
+  }
+  .site-header nav {
+    display: none;
+  }
+  .site-header.expanded nav {
+    display: flex;
+    position: absolute;
+    flex-direction: column;
+    gap: 0;
+    align-items: stretch;
+    top: 75px;
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: #101629;
+    box-shadow: 0 20px 38px #0007;
+  }
+  .site-header nav a {
+    padding: 13px;
+  }
+  .menu-btn {
+    display: flex;
+    padding: 3px;
+  }
+  .menu-btn svg {
+    width: 24px;
+    height: 24px;
+  }
+  .workflow-grid,
+  .model-body,
+  .faq,
+  .reading {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .workflow-grid .scene {
+    grid-row: 1;
+  }
+  .workflow h2 + .workflow-grid,
+  .model-section h2 + .model-picker {
+    margin-top: 36px;
+  }
+  .reading aside {
+    position: relative;
+    top: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 30px;
+  }
+  .model-picker button {
+    height: 70px;
+  }
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cta,
+  .public-site .tour-button,
+  .public-site .hero-buttons .cta {
+    padding-inline: 16px;
+    font-size: 15px;
+    height: 50px;
+  }
+  .hero-buttons {
+    gap: 10px;
+  }
+  .pitch {
+    max-width: 60%;
+  }
+  .pitch h1 {
+    font-size: 8.8vw;
+  }
+  .hero {
+    background-position: 68% center;
+  }
+  .final-call {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+  }
+}
+@media (max-width: 700px) {
+  .public-site .wrap {
+    width: 88%;
+  }
+  .home .site-header {
+    height: 76px;
+  }
+  .site-header .wordmark {
+    font-size: 22px;
+    gap: 7px;
+  }
+  .wordmark img {
+    width: 34px;
+  }
+  .site-header > div {
+    gap: 14px;
+  }
+  .site-header > div > a:first-child:not(.cta) {
+    font-size: 13px;
+  }
+  .public-site .site-header .cta {
+    padding: 0 12px;
+    height: 36px;
+    font-size: 13px;
+    gap: 6px;
+  }
+  .hero {
+    background: #0d1430;
+  }
+  .hero:before {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -2;
+    background: url(/skyline.png) 74% bottom/cover no-repeat;
+    height: 60%;
+    mask-image: linear-gradient(transparent 0%, black 28%);
+  }
+  .hero:after {
+    background: linear-gradient(
+      0deg,
+      #080b1be0,
+      transparent 15%,
+      transparent 39%,
+      #0d143080 51%,
+      transparent 67%
+    );
+  }
+  .hero-inner {
+    min-height: clamp(760px, 100svh, 1000px);
+    padding: clamp(114px, 15svh, 172px) 0 0;
+    align-items: flex-start;
+  }
+  .pitch {
+    max-width: 100%;
+  }
+  .pitch h1 {
+    font-size: clamp(54px, 13.4vw, 83px);
+    line-height: 1.04;
+  }
+  .pitch p {
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 390px;
+    margin-top: 21px;
+  }
+  .hero-buttons {
+    margin-top: 24px;
+  }
+  .public-site .hero-buttons :is(.cta, .tour-button) {
+    font-size: 14px;
+    height: 47px;
+    padding-inline: 15px;
+    gap: 8px;
+  }
+  .tour-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .atmosphere .birds {
+    top: 61%;
+    width: 72px;
+  }
+  .horizon {
+    bottom: 22px;
+  }
+  .horizon a {
+    font-size: 12px;
+  }
+  .model-picker > div:first-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .model-picker button {
+    height: 58px;
+    font-size: 14px;
+  }
+  .model-picker button:nth-child(n + 3) {
+    border-top: 1px solid var(--line);
+  }
+  .model-details {
+    padding: 20px;
+  }
+  .model-body {
+    padding: 25px 18px;
+    display: block;
+  }
+  .model-body .model-details {
+    margin-top: 24px;
+  }
+  .workflow-grid {
+    gap: 12px;
+  }
+  .scene {
+    height: 255px;
+  }
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .workflow-grid button {
+    gap: 12px;
+  }
+  .public-site p {
+    font-size: 15px;
+  }
+  .page-banner {
+    background-position: 65% center;
+  }
+  .page-banner:after {
+    background: linear-gradient(90deg, #080e22ec, #080e2255);
+  }
+  .page-banner p {
+    max-width: 80%;
+  }
+  .article {
+    padding-top: 48px;
+  }
+  .reading {
+    margin-top: 34px;
+    padding: 36px 0 52px;
+  }
+  .final-call {
+    padding: 28px;
+    background-position: 70% center;
+    margin-block: 52px;
+  }
+  .final-call h2 {
+    max-width: 8em;
+  }
+  .site-footer {
+    gap: 28px 16px;
+    padding-top: 46px;
+  }
+  .guided {
+    padding: 16px;
+  }
+  .guided h2 {
+    font-size: 24px;
+  }
+  .tour-lines i {
+    width: 17px;
+  }
+  .tour-footer {
+    gap: 2px;
+  }
+}
+@media (max-width: 410px) {
+  .public-site .site-header .cta svg {
+    display: none;
+  }
+  .site-header > div {
+    gap: 10px;
+  }
+  .site-header {
+    gap: 8px;
+  }
+  .public-site .hero-buttons :is(.cta, .tour-button) {
+    padding-inline: 11px;
+    font-size: 13px;
+  }
+  .editor-scene > div {
+    padding-inline: 6px;
+  }
+  .tour-bar .overline {
+    font-size: 10px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.public-site:not(.paused)) {
+    scroll-behavior: auto;
+  }
+  .public-site:not(.home) *,
+  .public-site .pitch > *,
+  .public-site .guided *,
+  .public-site .reveal,
+  .public-site .scene * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

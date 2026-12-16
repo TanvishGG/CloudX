@@ -1,0 +1,400 @@
+.ide {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: var(--bg);
+  font-size: 13px;
+}
+.ide *:not(.monaco-editor *) {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+.top,
+.ide header,
+.line,
+.toolbar,
+.tree,
+.tabs,
+.tabs > div,
+.ide footer,
+.check,
+.toast {
+  display: flex;
+  align-items: center;
+}
+.top,
+.ide header {
+  height: 43px;
+  min-height: 43px;
+  gap: 8px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--border);
+  font-weight: 580;
+}
+.top,
+.ide footer,
+nav,
+.ide aside,
+.tabs {
+  background: var(--panel);
+}
+.top img {
+  width: 30px;
+}
+.top select {
+  width: auto;
+  max-width: 46vw;
+  padding: 5px 22px 5px 8px;
+  background: var(--hover);
+}
+.panels {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.spacer {
+  flex: 1;
+}
+nav {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border);
+  padding: 8px;
+  gap: 12px;
+}
+nav svg {
+  width: 20px;
+  height: 20px;
+}
+.ide .icon:hover {
+  color: var(--fg);
+}
+.explorer {
+  width: 225px;
+  min-width: 155px;
+  max-width: 40vw;
+  resize: horizontal;
+  overflow: auto;
+  border-right: 1px solid var(--border);
+}
+.ide aside header {
+  white-space: nowrap;
+  overflow: hidden;
+  font-size: 13px;
+}
+.toolbar {
+  gap: 4px;
+  padding: 4px;
+}
+.toolbar button {
+  padding: 6px;
+  color: var(--muted);
+}
+.tree {
+  padding-right: 3px;
+  gap: 2px;
+}
+.tree button {
+  padding: 5px 3px;
+  font-weight: 420;
+}
+.tree button:first-child {
+  flex: 1;
+  justify-content: flex-start;
+  min-width: 0;
+}
+.tree .icon {
+  opacity: 0;
+}
+.tree:hover .icon,
+.tree:focus-within .icon {
+  opacity: 1;
+}
+.tree:hover {
+  background: var(--hover);
+}
+.tree span,
+.line span,
+.assistant header button {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.tree svg,
+.tabs svg,
+.line svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.actions {
+  background: var(--hover);
+  padding: 5px;
+  display: flex;
+  flex-wrap: wrap;
+}
+.actions button:hover {
+  background: var(--panel);
+}
+.empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  text-align: center;
+  padding: 24px;
+}
+.empty > svg {
+  width: 42px;
+  height: 42px;
+  color: var(--accent);
+  stroke-width: 1.4;
+}
+.empty h1 {
+  font-size: 24px;
+  letter-spacing: -0.04em;
+}
+.empty h2 {
+  font-weight: 510;
+  font-size: 16px;
+}
+.ide p {
+  color: var(--muted);
+  line-height: 1.55;
+}
+.ide .danger,
+.ide .error {
+  color: var(--danger);
+}
+.border {
+  border-color: var(--border);
+}
+.middle,
+.shell,
+.assistant {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+}
+.middle,
+.editor,
+.editors {
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+}
+.editors {
+  display: flex;
+}
+.editor {
+  overflow: hidden;
+}
+.editor + .editor {
+  border-left: 1px solid var(--border);
+}
+.tabs {
+  height: 37px;
+  min-height: 37px;
+  overflow: auto;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+}
+.tabs > div {
+  border-right: 1px solid var(--border);
+  height: 100%;
+}
+.tabs .active {
+  box-shadow: inset 0 2px var(--accent);
+  background: var(--bg);
+}
+.tabs button {
+  color: var(--muted);
+}
+.tabs .active button {
+  color: var(--fg);
+}
+.line {
+  gap: 10px;
+}
+.line > :is(label, span) {
+  min-width: 0;
+  flex: 1;
+}
+.middle > .line {
+  padding: 2px 10px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.bottom {
+  min-height: 115px;
+  height: 240px;
+  max-height: 65vh;
+  resize: vertical;
+  overflow: auto;
+  border-top: 1px solid var(--border);
+}
+.shell,
+.assistant {
+  height: 100%;
+}
+.term {
+  background: #111116;
+  padding: 6px;
+  flex: 1;
+  min-height: 0;
+}
+.term > div,
+.term .xterm {
+  height: 100%;
+}
+.right {
+  width: clamp(322px, 26vw, 480px);
+  border-left: 1px solid var(--border);
+  resize: horizontal;
+  overflow: auto;
+  direction: rtl;
+  min-width: min(278px, 85vw);
+  max-width: 45vw;
+}
+.assistant {
+  direction: ltr;
+  overflow-wrap: anywhere;
+}
+.ide header {
+  justify-content: space-between;
+}
+.assistant header button {
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 78%;
+}
+.result {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 16px;
+}
+.ide pre {
+  font:
+    12px/1.6 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 9px 0;
+  overflow: auto;
+  tab-size: 2;
+}
+.shell pre {
+  padding: 10px;
+}
+.ide footer {
+  min-height: 25px;
+  padding: 0 12px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  gap: 6px;
+  color: var(--muted);
+}
+.ide footer svg {
+  width: 13px;
+}
+.toast {
+  position: fixed;
+  bottom: 36px;
+  right: 20px;
+  max-width: 80vw;
+  padding: 10px 14px;
+  gap: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--danger);
+  z-index: 20;
+}
+.ide dialog {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+  width: min(440px, 95vw);
+  max-height: 88dvh;
+  background: var(--panel);
+  color: var(--fg);
+  overflow: auto;
+}
+.ide dialog[open],
+.ide dialog :is(form, section) {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.ide dialog::backdrop {
+  background: #0008;
+}
+.ide dialog > * {
+  flex-shrink: 0;
+}
+.ide dialog header {
+  padding: 0 0 12px;
+  height: auto;
+}
+.ide dialog h2 {
+  font-size: 17px;
+  letter-spacing: -0.04em;
+}
+.ide dialog h3 {
+  margin: 0;
+}
+.ide dialog .error {
+  margin: 0;
+}
+.ide dialog pre {
+  max-height: 55dvh;
+}
+.check {
+  gap: 8px;
+}
+.check input {
+  width: auto;
+  margin: 0;
+  accent-color: var(--accent);
+}
+.notice {
+  padding: 12px;
+  background: var(--soft);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.notice p {
+  margin: 8px 0;
+}
+.ide a {
+  color: var(--accent);
+}
+@media (max-width: 900px) {
+  .right,
+  .explorer {
+    position: absolute;
+    top: 43px;
+    bottom: 25px;
+    z-index: 5;
+    max-width: 80vw;
+  }
+  .right {
+    right: 0;
+  }
+  .explorer {
+    left: 50px;
+  }
+  .tree .icon {
+    opacity: 1;
+  }
+  .top {
+    gap: 1px;
+  }
+  .top select {
+    max-width: 28vw;
+  }
+}

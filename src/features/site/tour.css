@@ -1,0 +1,347 @@
+.workflow,
+.model-section,
+.faq,
+.controls {
+  padding-block: clamp(74px, 8.9vw, 142px);
+  border-bottom: 1px solid var(--line);
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 7%;
+}
+.workflow h2 + .workflow-grid,
+.model-section h2 + .model-picker {
+  margin-top: 64px;
+}
+.workflow-grid button {
+  width: 100%;
+  align-items: baseline;
+  text-align: left;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 23px 0;
+  gap: 20px;
+  white-space: normal;
+  justify-content: flex-start;
+  color: var(--sub);
+}
+.workflow-grid button:hover:not(:disabled) {
+  background: none;
+  color: white;
+}
+.workflow-grid button > span {
+  font: 13px monospace;
+}
+.workflow-grid strong {
+  font-size: clamp(18px, 1.68vw, 25px);
+  letter-spacing: -0.04em;
+  font-weight: 560;
+  line-height: 1.2;
+}
+.workflow-grid button p {
+  margin-top: 12px;
+  font-weight: 400;
+}
+.workflow-grid button svg {
+  margin-left: auto;
+}
+.workflow-grid button[aria-pressed='true'] {
+  color: white;
+}
+.workflow-grid button[aria-pressed='true'] > span {
+  color: var(--tint);
+}
+.workflow-grid button[aria-pressed='true'] svg {
+  transform: rotate(90deg);
+  color: var(--tint);
+}
+.scene {
+  position: relative;
+  border: 1px solid #56617d6e;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #12182a;
+  isolation: isolate;
+  height: clamp(320px, 28vw, 410px);
+  font:
+    14px ui-monospace,
+    monospace;
+  color: #d4ddec;
+  container-type: inline-size;
+}
+.scene:before {
+  position: absolute;
+  content: '';
+  inset: 0;
+  background: url(/skyline.png) center/cover;
+  opacity: 0.14;
+  z-index: -1;
+}
+.scene-label {
+  height: 46px;
+  padding: 0 20px;
+  gap: 6px;
+  background: #0e1426;
+  color: #b8bdd4;
+  font:
+    12px 'Inter Variable',
+    sans-serif;
+}
+.scene-label i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ee997c;
+}
+.scene-label i:nth-child(2) {
+  background: #eec480;
+}
+.scene-label i:nth-child(3) {
+  background: #8ad8b1;
+}
+.scene-label span {
+  margin-left: 12px;
+}
+.scene > div + div {
+  height: calc(100% - 46px);
+  display: flex;
+  align-items: center;
+  animation: rise 0.5s both;
+}
+.link-scene {
+  justify-content: center;
+}
+.link-scene > div {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  font-size: clamp(11px, 2.3cqw, 15px);
+  min-width: 18%;
+}
+.link-scene svg {
+  width: 14cqw;
+  height: 14cqw;
+  background: #0d1427e0;
+  border: 1px solid #a4a4bc70;
+  border-radius: 18%;
+  padding: 3.6cqw;
+  stroke-width: 1.4;
+}
+.link-scene > div:nth-child(3) svg {
+  color: var(--tint);
+  border-color: var(--tint);
+}
+.link-scene > span {
+  width: 15%;
+  position: relative;
+  height: 1px;
+  background: #ffb08760;
+  bottom: 14px;
+}
+.link-scene i {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  background: var(--tint);
+  top: -3px;
+  animation: flow 2s ease infinite;
+}
+.link-scene > span:nth-child(4) i {
+  animation-delay: 1s;
+}
+@keyframes flow {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  20%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+.editor-scene {
+  background: #111624e6;
+}
+.editor-scene > div {
+  height: 100%;
+  padding: 6% 4%;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-right: 1px solid var(--line);
+  font-size: clamp(10px, 2.5cqw, 16px);
+}
+.editor-scene :is(b, span, em) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-style: normal;
+}
+.scene code {
+  line-height: 1.9;
+  font-size: clamp(11px, 2.8cqw, 19px);
+  white-space: pre;
+}
+.editor-scene code {
+  padding-left: 6%;
+}
+.scene code span {
+  display: block;
+  animation: rise 0.35s 0.1s both;
+}
+.scene code span:nth-child(2) {
+  animation-delay: 0.3s;
+}
+.scene code span:nth-child(3) {
+  animation-delay: 0.5s;
+}
+.scene code span:nth-child(4) {
+  animation-delay: 0.7s;
+}
+.scene code span:nth-child(5) {
+  animation-delay: 0.9s;
+}
+.scene code span:nth-child(6) {
+  animation-delay: 1.1s;
+}
+.scene code b,
+.scene code em {
+  display: inline;
+  color: #dfa0ee;
+  font-weight: 400;
+}
+.scene code em,
+.editor-scene em {
+  color: var(--tint);
+}
+.scene code i {
+  display: inline-block;
+  width: 7px;
+  height: 1em;
+  background: var(--tint);
+  animation: blink 1s infinite;
+}
+.preview-scene {
+  justify-content: center;
+  gap: 5%;
+}
+.preview-scene code {
+  padding: 16px;
+  background: var(--ink);
+  border-radius: 8px;
+}
+.preview-scene small {
+  color: var(--tint);
+}
+.preview-scene div {
+  border-radius: 9px;
+  background: var(--ink);
+  overflow: hidden;
+  width: 47%;
+  animation: rise 0.5s 0.65s both;
+}
+.preview-scene div span {
+  font-size: 12px;
+  gap: 7px;
+  padding: 10px;
+}
+.preview-scene img {
+  display: block;
+  width: 100%;
+  height: 27cqw;
+  object-fit: cover;
+}
+.scene .diff-scene {
+  justify-content: center;
+  flex-direction: column;
+}
+.diff-scene div,
+.diff-scene code {
+  width: 78%;
+  padding: 3% 5%;
+  background: #0c1222;
+}
+.diff-scene div {
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+  border-radius: 8px 8px 0 0;
+}
+.diff-scene del,
+.diff-scene ins {
+  display: block;
+  text-decoration: none;
+  padding: 0 5%;
+  margin: 0 -5%;
+  animation: rise 0.4s 0.3s both;
+  color: #ffb2bd;
+  background: #421e34;
+}
+.diff-scene ins {
+  animation-delay: 0.65s;
+  background: #163b35;
+  color: #93e4cc;
+}
+.guided {
+  position: fixed;
+  width: min(625px, 94vw);
+  border: 1px solid #ffffff29;
+  border-radius: 20px;
+  padding: 24px;
+  background: var(--ink);
+  color: white;
+}
+.guided::backdrop {
+  background: #050612cc;
+  backdrop-filter: blur(9px);
+}
+.tour-bar {
+  margin-bottom: 16px;
+}
+.tour-bar .overline {
+  margin: 0 auto 0 0;
+}
+.guided h2 {
+  font-size: 29px;
+  margin: 24px 0 10px;
+}
+.guided p {
+  font-size: 15px;
+  min-height: 5.3em;
+}
+.guided .scene {
+  height: clamp(230px, 37vh, 350px);
+}
+.tour-footer {
+  margin-top: 22px;
+  gap: 8px;
+}
+.public-site .tour-footer .cta {
+  height: 42px;
+  padding-inline: 18px;
+  font-size: 14px;
+}
+.tour-lines {
+  margin-right: auto;
+  display: flex;
+}
+.tour-lines button {
+  padding: 10px 2px;
+}
+.tour-lines i {
+  height: 3px;
+  width: 26px;
+  background: #313952;
+  border-radius: 2px;
+}
+.tour-lines [aria-pressed='true'] i {
+  background: var(--tint);
+}
+.guided:not(.playing) .scene :is(.link-scene i, code i) {
+  animation-play-state: paused;
+}

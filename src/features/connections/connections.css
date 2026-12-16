@@ -1,0 +1,229 @@
+.preset-choices {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.preset-choices button {
+  flex-direction: column;
+  border-color: var(--border);
+  padding: 12px 4px;
+  font-size: 12px;
+}
+.preset-choices svg {
+  width: 23px;
+  height: 23px;
+}
+.preset-choices button[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--soft);
+}
+.ide dialog a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+}
+
+.connection-home {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: clamp(30px, 12vh, 140px) clamp(14px, 4vw, 54px) 40px;
+}
+.connection-home > div {
+  max-width: 760px;
+  margin: auto;
+}
+.connection-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.connection-heading h1 {
+  flex: 1;
+  font-size: clamp(24px, 3.6vw, 34px);
+  letter-spacing: -0.05em;
+  margin-right: 16px;
+}
+.connection-home p,
+.vault-inline p,
+.saved-group p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+.connection-home .vault-inline {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(14px, 3vw, 26px);
+}
+.vault-inline form,
+.ide dialog details form {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.ide dialog :is(.vault-inline, details) form {
+  align-items: stretch;
+}
+.vault-inline label {
+  flex: 1;
+  min-width: min(210px, 100%);
+}
+.vault-inline button {
+  min-height: 38px;
+}
+.ide dialog summary {
+  cursor: pointer;
+}
+.saved-list {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.saved-list:empty {
+  display: none;
+}
+.saved-group h3,
+.ide dialog .saved-group h3 {
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+.saved-group p {
+  font-size: 12px;
+  margin: 10px 0 0;
+}
+.saved-row,
+.server-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+}
+.saved-row {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 4px;
+  container-type: inline-size;
+}
+.saved-row + .saved-row {
+  margin-top: 7px;
+}
+.saved-row:focus-within,
+.saved-row:has(.connection:hover) {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+}
+.server-row {
+  flex-wrap: wrap;
+}
+.server-row input {
+  margin: 4px;
+}
+.connection {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  gap: 13px;
+  text-align: left;
+  white-space: normal;
+  justify-content: start;
+}
+.connection[aria-pressed='true'] {
+  background: var(--soft);
+}
+.connection-symbol {
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: var(--soft);
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+}
+.connection-symbol svg {
+  width: 20px;
+  height: 20px;
+}
+.record {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.record strong {
+  font-size: 14px;
+  font-weight: 600;
+}
+.record span {
+  margin-top: 4px;
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 430;
+}
+.row-action {
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 4px;
+}
+@container (max-width: 365px) {
+  .connection {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 6px 9px;
+    padding: 9px;
+  }
+  .connection-symbol {
+    width: 24px;
+    height: 24px;
+    align-self: start;
+  }
+  .row-action {
+    grid-column: 2;
+  }
+}
+.assistant .saved-list {
+  margin-top: 20px;
+}
+.recent {
+  max-height: 115px;
+  overflow: auto;
+}
+.recent > span {
+  display: block;
+  margin-bottom: 5px;
+}
+.recent button {
+  display: block;
+  text-align: left;
+  width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  color: var(--muted);
+}
+.recent button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--accent);
+}
+@media (max-width: 600px) {
+  .connection-heading h1 {
+    flex-basis: 100%;
+    margin-bottom: 10px;
+  }
+  .connection-heading button {
+    font-size: 12px;
+    padding: 7px;
+    gap: 4px;
+  }
+}
