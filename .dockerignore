@@ -1,0 +1,12 @@
+**/.env*
+**/node_modules
+**/dist
+**/.turbo
+.git
+.codex
+.agents
+.aws
+.cloudx-ssh-*
+test-results
+playwright-report
+*.log

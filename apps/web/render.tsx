@@ -1,0 +1,23 @@
+import { readFile, writeFile } from 'node:fs/promises'
+import { renderToString } from 'react-dom/server'
+import { Site, pageTitles } from './Site'
+
+const template = await readFile('dist/index.html', 'utf8')
+for (const [path, title] of Object.entries(pageTitles)) {
+  const markup = renderToString(<Site path={path} />)
+  const document = template
+    .replace('<div id="root"></div>', () => '<div id="root">' + markup + '</div>')
+    .replace(
+      /<title>.*?<\/title>/,
+      '<title>' + title + (path === '/' ? '' : ' · CloudX') + '</title>',
+    )
+    .replace(
+      '</head>',
+      (path === '/' ? '<link rel="preload" as="image" href="/skyline.png">' : '') + '</head>',
+    )
+  await writeFile('dist/' + (path === '/' ? 'index' : path.slice(1)) + '.html', document)
+}
+await writeFile(
+  'dist/account.html',
+  template.replace('</head>', '<meta name="robots" content="noindex"></head>'),
+)

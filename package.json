@@ -1,0 +1,27 @@
+{
+  "name": "cloudx",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "scripts": {
+    "build": "turbo run build",
+    "check": "tsc --noEmit",
+    "dev": "pnpm build && pnpm start",
+    "start": "node --env-file-if-exists=.env --import tsx apps/api/server.ts",
+    "migrate": "node --env-file-if-exists=.env --import tsx apps/api/migrate.ts",
+    "test": "vitest run tests/*.test.ts",
+    "e2e": "playwright test",
+    "format": "prettier --write 'apps/**/*.{ts,tsx,css}' 'packages/**/*.ts' 'tests/**/*.ts'",
+    "smtp:verify": "node --env-file-if-exists=.env --import tsx apps/api/verify-mail.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "latest",
+    "@types/node": "22",
+    "esbuild": "0.28.2",
+    "prettier": "latest",
+    "tsx": "latest",
+    "turbo": "latest",
+    "typescript": "latest",
+    "vitest": "latest"
+  }
+}

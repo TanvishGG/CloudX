@@ -1,0 +1,13 @@
+.env*
+!.env.example
+node_modules/
+.next/
+dist/
+.turbo/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.tsbuildinfo
+.pnpm-store/
+.cloudx-ssh-*/
