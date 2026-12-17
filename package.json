@@ -21,6 +21,7 @@
     "@xterm/addon-search": "0.16.0",
     "@xterm/xterm": "6.0.0",
     "argon2": "0.45.3",
+    "es-module-shims": "2.8.4",
     "google-auth-library": "11.4.1",
     "hono": "5.0.3",
     "htmlparser2": "12.0.0",
@@ -34,9 +35,9 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "ssh2": "1.17.0",
+    "tsx": "4.23.16",
     "ws": "8.23.2",
-    "zod": "4.6.7",
-    "tsx": "4.23.16"
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@types/node": "22.20.8",

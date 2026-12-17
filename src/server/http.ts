@@ -33,9 +33,12 @@ app.use('*', async (c, next) => {
   c.header('X-Request-ID', request)
   c.header('Referrer-Policy', 'no-referrer')
   c.header('X-Content-Type-Options', 'nosniff')
+  const sandbox = /^\/preview\/[a-f0-9]{32}$/.test(c.req.path)
   c.header(
     'Content-Security-Policy',
-    "default-src 'self'; script-src 'self'; worker-src 'self' blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
+    sandbox
+      ? "default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval'; frame-src 'self' about:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+      : "default-src 'self'; script-src 'self'; worker-src 'self' blob:; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; object-src 'none'",
   )
   if (c.req.path.startsWith('/api/')) {
     c.header('Cache-Control', 'no-store')
@@ -81,6 +84,8 @@ app.route('/api/vault', vault)
 app.route('/api/remote', remote)
 app.route('/api/preview', previews)
 app.route('/api/agent', agent)
+
+app.get('/preview/:id{[a-f0-9]{32}}', serveStatic({ path: 'dist/account.html' }))
 
 for (const path of [...accountPaths, ...Object.keys(pageTitles)]) {
   app.get(path, serveStatic({ path: 'dist/' + htmlFile(path) }))

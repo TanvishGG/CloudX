@@ -129,7 +129,7 @@ export const policies: Record<string, Article> = {
       [
         'Preview origins',
         [
-          'A preview uses the __Host-cloudx-preview HTTP-only session cookie on its own HTTPS host. It grants access to that preview while the tunnel and session remain active. Stop the tunnel to revoke access. The application you preview can set additional cookies on its own origin.',
+          'Sandboxed previews use your existing CloudX session to request resources. The preview runs in an isolated frame. Previews on dedicated hosts use the __Host-cloudx-preview HTTP-only cookie. The application on a dedicated host can set its own cookies. Stop the tunnel to revoke access.',
         ],
       ],
       [

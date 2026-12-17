@@ -41,7 +41,7 @@ flowchart LR
 ### Run your project
 
 - **Interactive terminals.** Open several shells on the remote machine. Keep your development server running in one terminal and run tests in another.
-- **Port previews.** Start an HTTP service on the remote machine's loopback interface, then use **Forward port** to open it in a separate browser tab. Previews require a configured preview domain.
+- **Port previews.** Start an HTTP service on the remote machine's loopback interface, then use **Forward port** to open it in a separate browser tab. Local installations use isolated localhost addresses. Hosted installations use a sandbox by default. Set `PREVIEW_DOMAIN` to a separate domain with wildcard DNS and HTTPS routed to CloudX for apps that need cookies or form submissions.
 
 ### Bring in your model
 

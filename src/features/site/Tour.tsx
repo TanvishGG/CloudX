@@ -30,7 +30,7 @@ export const steps = [
   {
     title: 'Run your project',
     detail:
-      'Open interactive terminals and start your development server. With previews configured, open its loopback port in a separate browser tab.',
+      'Open interactive terminals and start your development server. Use Forward port to open the running app in a separate browser tab.',
   },
   {
     title: 'Bring in your model',

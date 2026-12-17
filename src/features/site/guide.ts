@@ -28,7 +28,8 @@ export const guides = {
       'Terminals and previews',
       [
         'Open the terminal from the top bar. Use the plus button for another shell. Run project commands as you would in an SSH session. An interactive terminal may exit when the connection closes.',
-        'If your installation has a separate preview domain, start an HTTP server bound to remote 127.0.0.1, choose Forward port, enter its port and open the preview. Stop it from the same menu. The preview does not stop the process on the server.',
+        'Start an HTTP server on the SSH machine, choose Forward port and enter its port. For example, enter 5173 for a service listening on 127.0.0.1:5173. Stop closes the tunnel and leaves the remote process running.',
+        'Hosted previews use a sandbox by default. It loads the forwarded service’s pages, scripts, images and styles, and supports GET requests and WebSockets. Apps that need cookies, form submissions or external resources work best with a dedicated preview domain configured by the CloudX operator.',
       ],
     ],
     [

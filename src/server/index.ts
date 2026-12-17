@@ -4,7 +4,8 @@ import { env, origin } from '@/server/core'
 import { pool, rows } from '@/server/db/client'
 import { shutdown } from '@/server/ssh/sessions'
 import { upgrade } from '@/server/ssh/terminal'
-import { previewHost, proxy } from '@/server/preview/proxy'
+import { previewHost } from '@/server/preview/address'
+import { proxy, upgradePreview } from '@/server/preview/proxy'
 import { app } from './http'
 
 const listen = getRequestListener(app.fetch)
@@ -24,8 +25,10 @@ server.on('upgrade', (req, socket, head) => {
   socket.on('error', () => socket.destroy())
   if (previewHost(req.headers.host))
     void proxy(req, undefined, socket, head).catch(() => socket.destroy())
-  else if (req.headers.host === host) void upgrade(req, socket, head).catch(() => socket.destroy())
-  else socket.destroy()
+  else if (req.headers.host === host) {
+    const handle = req.url?.startsWith('/api/preview/socket/') ? upgradePreview : upgrade
+    void handle(req, socket, head).catch(() => socket.destroy())
+  } else socket.destroy()
 })
 setInterval(
   () =>
