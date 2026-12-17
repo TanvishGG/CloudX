@@ -111,6 +111,9 @@
   }
 }
 @media (max-width: 700px) {
+  .public-site {
+    --skyline-image: url(/skyline-mobile.webp);
+  }
   .public-site .wrap {
     width: 88%;
   }
@@ -144,7 +147,7 @@
     position: absolute;
     inset: auto 0 0;
     z-index: -2;
-    background: url(/skyline.png) 74% bottom/cover no-repeat;
+    background: var(--skyline-image) 74% bottom/cover no-repeat;
     height: 60%;
     mask-image: linear-gradient(transparent 0%, black 28%);
   }

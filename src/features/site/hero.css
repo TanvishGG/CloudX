@@ -11,7 +11,7 @@
   position: absolute;
   inset: 0;
   z-index: -2;
-  background: url(/skyline.png) center/cover no-repeat;
+  background: var(--skyline-image) center/cover no-repeat;
   background-position: inherit;
 }
 .hero:after,

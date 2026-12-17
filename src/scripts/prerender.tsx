@@ -14,7 +14,10 @@ for (const [path, title] of Object.entries(pageTitles)) {
     )
     .replace(
       '</head>',
-      (path === '/' ? '<link rel="preload" as="image" href="/skyline.png">' : '') + '</head>',
+      (path === '/'
+        ? '<link rel="preload" as="image" type="image/webp" href="/skyline-mobile.webp" media="(max-width: 700px)">' +
+          '<link rel="preload" as="image" type="image/webp" href="/skyline.webp" media="(width > 700px)">'
+        : '') + '</head>',
     )
   await writeFile('dist/' + htmlFile(path), document)
 }

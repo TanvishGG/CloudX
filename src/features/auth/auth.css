@@ -37,7 +37,7 @@
   height: 19px;
 }
 .scenery {
-  background: #262744 url(/sky.png) center center/cover no-repeat;
+  background: #262744 url(/sky.webp) center center/cover no-repeat;
   margin: 14px 14px 14px 0;
   border-radius: 16px;
 }
@@ -134,6 +134,7 @@
   .scenery {
     margin: 10px;
     height: clamp(140px, 25dvh, 260px);
+    background-image: url(/sky-mobile.webp);
     background-position: 50% 61%;
     border-radius: 12px;
   }

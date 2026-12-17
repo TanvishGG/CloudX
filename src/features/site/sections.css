@@ -100,7 +100,7 @@
 .page-banner {
   position: relative;
   isolation: isolate;
-  background: url(/skyline.png) center 57% / cover no-repeat;
+  background: var(--skyline-image) center 57% / cover no-repeat;
 }
 .page-banner:after,
 .final-call:after {

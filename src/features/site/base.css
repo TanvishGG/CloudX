@@ -2,6 +2,7 @@ html:has(.public-site:not(.paused)) {
   scroll-behavior: smooth;
 }
 .public-site {
+  --skyline-image: url(/skyline.webp);
   --ink: #0a0e1b;
   --surface: #111624;
   --tint: #ffb087;

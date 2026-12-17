@@ -127,7 +127,7 @@ export function Scene({ step }: { step: number }) {
               <LockKeyhole />
               Preview
             </span>
-            <img src="/skyline.png" alt="" />
+            <img src="/skyline-thumb.webp" alt="" loading="lazy" decoding="async" />
           </div>
         </div>
       ) : (

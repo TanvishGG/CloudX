@@ -75,7 +75,7 @@
   position: absolute;
   content: '';
   inset: 0;
-  background: url(/skyline.png) center/cover;
+  background: url(/skyline-thumb.webp) center/cover;
   opacity: 0.14;
   z-index: -1;
 }
